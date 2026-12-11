@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>H4D VPN | کانفینگ گیمینگ</title>
+<meta name="claude:search" content="صفحه فروشگاهی H4D VPN با تم نئونی آبی و قرمز. یک کارت کانفینگ گیمینگ دارد که با زدن روی آن لیست قیمت‌ها باز می‌شود و دکمه خرید به تلگرام می‌رود. شبیه یک بنر فروش VPN و کانفیگ بازی.">
+<style>
+  :root { color-scheme: dark; --p:#3b82f6; --p2:#ef4444; --glow:rgba(59,130,246,.55); }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body {
+    font-family: Tahoma, "Vazirmatn", Arial, sans-serif;
+    background: #000; color: #fff; min-height: 100vh;
+    padding: calc(env(safe-area-inset-top,0px) + 20px) 16px calc(env(safe-area-inset-bottom,0px) + 20px);
+    background-image: radial-gradient(ellipse at 50% 0%, rgba(239,68,68,.35), transparent 60%);
+  }
+  .wrap { max-width: 460px; margin: 0 auto; }
+
+  /* هدر */
+  .logo { display:block; width:150px; margin:0 auto; filter: drop-shadow(0 0 18px var(--glow)); }
+  .brand { direction:ltr; text-align:center; font-size:56px; font-weight:900; font-style:italic; letter-spacing:-1px; line-height:1.1; margin-top:6px; }
+  .brand .a { background:linear-gradient(#fff,#9ca3af); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .brand .b { background:linear-gradient(90deg,#3b82f6,#ef4444); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .tag { direction:ltr; display:flex; align-items:center; gap:10px; margin:10px 0 26px; color:#cbd5e1; font-size:13px; letter-spacing:4px; }
+  .tag::before,.tag::after { content:""; flex:1; height:2px; background:linear-gradient(90deg,transparent,var(--p)); }
+  .tag::after { transform:scaleX(-1); }
+
+  /* کارت */
+  .card {
+    position:relative; display:flex; align-items:center; justify-content:space-between; gap:8px;
+    border:2px solid var(--p); border-radius:20px; padding:18px 18px 18px 8px; min-height:190px;
+    background: radial-gradient(circle at 25% 60%, rgba(239,68,68,.35), #04060d 65%);
+    box-shadow: 0 0 22px var(--glow), inset 0 0 22px rgba(59,130,246,.25);
+    cursor:pointer;
+  }
+  .card .pad { width:46%; flex-shrink:0; }
+  .card .txt { flex:1; text-align:center; }
+  .card .t1 { font-size:22px; font-weight:bold; background:linear-gradient(#fff,#9ca3af); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .card .t2 { font-size:38px; font-weight:900; line-height:1.2; color:#3b82f6; text-shadow:0 0 14px var(--glow); }
+  .card .t3 { font-size:14px; color:#d1d5db; margin:8px 0 14px; }
+  .btn {
+    display:flex; align-items:center; justify-content:center; gap:10px;
+    border:2px solid var(--p); border-radius:14px; padding:9px 12px; font-size:15px; font-weight:bold;
+    color:#fff; background:rgba(0,0,0,.5); box-shadow:0 0 12px var(--glow); font-family:inherit; width:100%;
+  }
+
+  /* قیمت‌ها */
+  .panel { display:none; margin-top:20px; }
+  .panel.open { display:block; }
+  .panel h2 { text-align:center; font-size:18px; margin-bottom:12px; color:#93c5fd; }
+  .row {
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    border:1px solid #1e40af; border-radius:14px; padding:14px 16px; margin-bottom:12px;
+    background:#080b14; box-shadow:0 0 10px rgba(239,68,68,.3);
+  }
+  .row .name { font-weight:bold; }
+  .row .price { color:#93c5fd; margin-top:4px; font-size:14px; }
+  .row .valid { color:#9ca3af; margin-top:4px; font-size:12px; }
+  .buy {
+    background:linear-gradient(135deg,#3b82f6,#dc2626); color:#fff; text-decoration:none;
+    padding:10px 24px; border-radius:12px; font-weight:bold; box-shadow:0 0 12px var(--glow);
+  }
+
+  /* فوتر */
+  .feats { display:flex; justify-content:space-between; align-items:center; margin-top:30px; font-size:13px; }
+  .feat { flex:1; display:flex; align-items:center; justify-content:center; gap:8px; }
+  .feat + .feat { border-right:1px solid #7f1d1d; }
+  .feat svg { width:26px; height:26px; flex-shrink:0; }
+  .foot { direction:ltr; display:flex; align-items:center; gap:10px; margin-top:18px; color:var(--p); font-size:12px; letter-spacing:3px; }
+  .foot::before,.foot::after { content:""; flex:1; height:2px; background:linear-gradient(90deg,transparent,var(--p)); }
+  .foot::after { transform:scaleX(-1); }
+
+  /* انیمیشن‌ها */
+  @keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  @keyframes floaty { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-8px); } }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  @keyframes bars { 0%,100% { transform:scaleY(.35); } 50% { transform:scaleY(1); } }
+  @keyframes hue { to { filter:hue-rotate(360deg); } }
+  @keyframes pulse { 0%,100% { box-shadow:0 0 14px var(--glow), inset 0 0 18px rgba(59,130,246,.2); } 50% { box-shadow:0 0 32px var(--glow), 0 0 14px rgba(239,68,68,.5), inset 0 0 26px rgba(59,130,246,.35); } }
+  @keyframes logoGlow { 0%,100% { filter:drop-shadow(0 0 10px var(--glow)); } 50% { filter:drop-shadow(0 0 26px rgba(239,68,68,.7)); } }
+  @keyframes nudge { 0%,100% { transform:translateX(0); } 50% { transform:translateX(-6px); } }
+  .logo { animation: fadeUp .8s both; }
+  .brand { animation: fadeUp .8s .15s both; }
+  .tag { animation: fadeUp .8s .3s both; }
+  .card { animation: fadeUp .8s .45s both; }
+  .feats { animation: fadeUp .8s .6s both; }
+  .foot { animation: fadeUp .8s .75s both; }
+  .panel.open { animation: fadeUp .5s both; }
+  .pad { animation: floaty 3.2s ease-in-out infinite; }
+  .fan { transform-box:fill-box; transform-origin:center; animation: spin 1.6s linear infinite; }
+  .bar { transform-box:fill-box; transform-origin:bottom; animation: bars 1.4s ease-in-out infinite; }
+  .btn span { display:inline-block; animation: nudge 1.2s ease-in-out infinite; }
+  .tg { display:block; text-align:center; margin-top:16px; color:#93c5fd; text-decoration:none; font-size:15px; font-weight:bold; text-shadow:0 0 10px var(--glow); animation: fadeUp .8s .9s both; }
+
+  /* ظاهر و انیمیشن قیمت‌ها */
+  @keyframes rowIn { from { opacity:0; transform:translateX(40px) scale(.94); } to { opacity:1; transform:none; } }
+  @keyframes shine { to { left:140%; } }
+  @keyframes gbGlow { 0%,100% { box-shadow:0 0 8px rgba(59,130,246,.5); } 50% { box-shadow:0 0 18px rgba(239,68,68,.6); } }
+  .panel h2 { font-size:20px; background:linear-gradient(90deg,#60a5fa,#f87171); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .row {
+    gap:14px; padding:12px 14px; border:1px solid rgba(59,130,246,.45); border-radius:18px;
+    background:linear-gradient(135deg, rgba(59,130,246,.14), rgba(239,68,68,.10) 60%, #080b14);
+    box-shadow:0 0 12px rgba(59,130,246,.25);
+    animation: rowIn .55s cubic-bezier(.2,.9,.3,1.2) both;
+    transition: transform .2s, border-color .2s, box-shadow .2s;
+  }
+  .row:hover { transform:translateY(-3px); border-color:#ef4444; box-shadow:0 6px 22px rgba(239,68,68,.35); }
+  .gb {
+    width:62px; height:62px; flex-shrink:0; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center;
+    background:linear-gradient(135deg,#3b82f6,#ef4444);
+  }
+  .gb b { font-size:26px; line-height:1; }
+  .gb small { font-size:12px; opacity:.95; }
+  .info { flex:1; }
+  .pr b { font-size:24px; background:linear-gradient(90deg,#93c5fd,#fca5a5); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .pr small { font-size:13px; color:#d1d5db; }
+  .row .valid { display:inline-block; margin-top:6px; padding:2px 10px; border-radius:999px; border:1px solid rgba(147,197,253,.4); color:#bfdbfe; font-size:11px; }
+  .buy { position:relative; overflow:hidden; padding:11px 26px; transition:transform .15s; }
+  .buy::after { content:""; position:absolute; top:0; left:-60%; width:40%; height:100%; background:linear-gradient(100deg,transparent,rgba(255,255,255,.55),transparent); transform:skewX(-20deg); }
+  .buy:hover { transform:scale(1.07); }
+  .buy:hover::after { animation: shine .7s ease-out; }
+  .buy:active { transform:scale(.94); }
+  @media (prefers-reduced-motion: reduce) { * { animation:none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- لوگو -->
+  <svg class="logo" viewBox="0 0 200 190" fill="none">
+    <path d="M62 40 L72 14 L86 30 L100 8 L114 30 L128 14 L138 40 Z" fill="#3b82f6" stroke="#93c5fd" stroke-width="2"/>
+    <path d="M100 48 L158 66 V108 C158 140 130 164 100 178 C70 164 42 140 42 108 V66 Z" fill="#0b1330" stroke="#3b82f6" stroke-width="6"/>
+    <rect x="76" y="94" width="48" height="40" rx="6" fill="#93c5fd"/>
+    <path d="M84 94 V82 a16 16 0 0 1 32 0 V94" stroke="#93c5fd" stroke-width="8" fill="none"/>
+    <circle cx="100" cy="109" r="5" fill="#0b1330"/><rect x="97" y="109" width="6" height="14" rx="2" fill="#0b1330"/>
+    <ellipse cx="100" cy="100" rx="90" ry="22" transform="rotate(-12 100 100)" stroke="#ef4444" stroke-width="6" fill="none" opacity=".9"/>
+  </svg>
+  <div class="brand"><span class="a">H4D</span> <span class="b">VPN</span></div>
+  <div class="tag"><span>FAST</span><span>•</span><span>SAFE</span><span>•</span><span>POWERFUL</span></div>
+
+  <!-- کارت کانفینگ گیمینگ -->
+  <div class="card" id="gaming">
+    <div class="txt">
+      <div class="t1">کانفیگ</div>
+      <div class="t2">گیمینگ</div>
+      <div class="t3">پینگ پایین • بازی روان</div>
+      <button class="btn" type="button">مشاهده و خرید <span>‹</span></button>
+    </div>
+    <svg class="pad" viewBox="0 0 220 150" fill="none">
+      <!-- مانیتور -->
+      <rect x="6" y="14" width="136" height="88" rx="8" fill="#080b14" stroke="#3b82f6" stroke-width="3"/>
+      <rect x="14" y="22" width="120" height="72" rx="4" fill="#0a0f1f"/>
+      <g fill="#3b82f6">
+        <rect class="bar" x="26"  y="50" width="12" height="36" rx="2" style="animation-delay:0s"/>
+        <rect class="bar" x="46"  y="38" width="12" height="48" rx="2" style="animation-delay:.2s"/>
+        <rect class="bar" x="66"  y="58" width="12" height="28" rx="2" style="animation-delay:.4s"/>
+        <rect class="bar" x="86"  y="32" width="12" height="54" rx="2" style="animation-delay:.6s"/>
+        <rect class="bar" x="106" y="44" width="12" height="42" rx="2" style="animation-delay:.8s" fill="#ef4444"/>
+      </g>
+      <path d="M62 102 L56 126 H92 L86 102 Z" fill="#0a0f1f" stroke="#3b82f6" stroke-width="2"/>
+      <rect x="40" y="126" width="68" height="6" rx="3" fill="#0a0f1f" stroke="#ef4444" stroke-width="2"/>
+      <!-- کیس -->
+      <rect x="152" y="20" width="58" height="116" rx="7" fill="#080b14" stroke="#ef4444" stroke-width="3"/>
+      <rect class="rgb" x="203" y="28" width="4" height="100" rx="2" fill="#3b82f6"/>
+      <g transform="translate(177 55)">
+        <circle r="18" fill="#0a0f1f" stroke="#3b82f6" stroke-width="2"/>
+        <g class="fan" stroke="#3b82f6" stroke-width="4" stroke-linecap="round"><path d="M0 -12 V12 M-12 0 H12"/></g>
+      </g>
+      <g transform="translate(177 105)">
+        <circle r="18" fill="#0a0f1f" stroke="#ef4444" stroke-width="2"/>
+        <g class="fan" stroke="#ef4444" stroke-width="4" stroke-linecap="round"><path d="M0 -12 V12 M-12 0 H12"/></g>
+      </g>
+    </svg>
+  </div>
+
+  <!-- لیست قیمت‌ها -->
+  <div class="panel" id="panel">
+    <h2>قیمت کانفیگ گیمینگ</h2>
+    <div id="list"></div>
+  </div>
+
+  <!-- فوتر -->
+  <div class="feats">
+    <div class="feat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M4 14a8 8 0 0 1 16 0"/><rect x="2" y="13" width="4" height="7" rx="2"/><rect x="18" y="13" width="4" height="7" rx="2"/></svg>
+      <span>پشتیبانی سریع</span>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#3b82f6" stroke-width="2"><path d="M12 2 L20 5 V12 C20 17 16 21 12 22 C8 21 4 17 4 12 V5 Z"/><path d="M8.5 12 l2.5 2.5 l4.5-5"/></svg>
+      <span>امنیت کامل</span>
+    </div>
+    <div class="feat">
+      <svg viewBox="0 0 24 24" fill="#3b82f6"><path d="M13 2 L4 14 h7 l-1 8 l9-12 h-7 z"/></svg>
+      <span>سرعت بالا</span>
+    </div>
+  </div>
+  <div class="foot"><span>H4D VPN | YOUR BEST CHOICE</span></div>
+  <a class="tg" href="https://t.me/H4D_HADI" target="_blank" rel="noopener">آیدی تلگرام: <span dir="ltr">@H4D_HADI</span></a>
+</div>
+
+<script>
+  const TELEGRAM = "https://t.me/H4D_HADI";
+
+  // قیمت‌ها: برای اضافه کردن یه خط جدید مثل خط پایین بنویس
+  const products = [
+    { name: "۵ گیگ", price: "۳۰ تومن" },
+    { name: "۱۰ گیگ", price: "۶۰ تومن" },
+    { name: "۲۰ گیگ", price: "۱۲۰ تومن" },
+    { name: "۳۰ گیگ", price: "۱۸۰ تومن" },
+    { name: "۴۰ گیگ", price: "۲۴۰ تومن" },
+    { name: "۵۰ گیگ", price: "۳۰۰ تومن" },
+  ];
+
+  const list = document.getElementById("list");
+  products.forEach((p, i) => {
+    const msg = "سلام آقا کانفینگ " + p.name + " میخوام";
+    const link = TELEGRAM + "?text=" + encodeURIComponent(msg);
+    const row = document.createElement("div");
+    row.className = "row";
+    const num = p.name.split(" ")[0];
+    const pr = p.price.split(" ");
+    row.style.animationDelay = (i * 0.09) + "s";
+    row.innerHTML =
+      '<div class="gb"><b>' + num + '</b><small>گیگ</small></div>' +
+      '<div class="info"><div class="pr"><b>' + pr[0] + '</b> <small>' + pr[1] + '</small></div>' +
+      '<div class="valid">اعتبار: ۳۰ روز</div></div>' +
+      '<a class="buy" href="' + link + '" target="_blank" rel="noopener">buy</a>';
+    list.appendChild(row);
+  });
+
+  const panel = document.getElementById("panel");
+  document.getElementById("gaming").addEventListener("click", () => {
+    panel.classList.toggle("open");
+    if (panel.classList.contains("open")) panel.scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+</script>
+</body>
+</html>
